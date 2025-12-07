@@ -1,0 +1,15 @@
+ABOUT:
+This is a budget tracking app used to track incomes and expense, calculate a total budget, and manage financial transactions.
+
+
+HOW TO USE:
+
+1.) Decide on whether or not you want to add an income or an expense to your budget using the income/expense toggle. 
+
+2.) Enter a description and dollar amount in the input fields. 
+
+3.) Verify your description, amount, and income/expense decisions. Click the "add" button to add your expense/income to your budget.
+
+4.) If you wish to delete any of your incomes/expenses, scroll down to the "transactions" section and find the income/expense you wish to delete and click the "delete" button on the right side of the desired transaction.
+
+5.) Repeat steps 1-4 until your budget is to your liking. 

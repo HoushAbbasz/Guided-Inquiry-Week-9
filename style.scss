@@ -1,0 +1,272 @@
+$primary-color: #e88000;
+$secondary-color: #a22300;
+$bg-light: #fff;
+$text-dark: #222;
+$text-light: #fafafa;
+
+$radius: 8px;
+$shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+$gradient-dir: to bottom;
+
+@mixin gradient($dir, $color1, $color2) {
+    background: linear-gradient($dir, $color1, $color2);
+}
+
+// global styles
+// --------------------------------------
+body {
+  @include gradient($gradient-dir, $primary-color, $secondary-color);
+  height: 100%;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 2rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: $text-dark;
+  width: 100%;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  .header__title {
+    color: $text-light;
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+}
+
+// budget container 
+// --------------------------------------
+
+.budget {
+  background: $bg-light;
+  padding: 2rem;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+// inputs
+// --------------------------------------
+.budget__inputs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  align-items: end;
+
+  .inputs__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    &--label {
+      font-weight: 600;
+    }
+
+    &--text,
+    &--number,
+    &--select {
+      padding: 0.5rem;
+      border: 2px solid lighten($secondary-color, 20%);
+      border-radius: $radius;
+      font-size: 1rem;
+    }
+  }
+
+  .inputs__button {
+    padding: 0.7rem 1rem;
+    background: $primary-color;
+    color: $text-light;
+    border: none;
+    border-radius: $radius;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: darken($primary-color, 8%);
+    }
+  }
+}
+
+// summary
+// --------------------------------------
+.budget__summary {
+  display: flex;
+  justify-content: space-between;
+  background: lighten($primary-color, 38%);
+  padding: 1rem;
+  border-radius: $radius;
+
+  .summary__item {
+    text-align: center;
+
+    .summary__title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .summary__value {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+  }
+}
+
+// transactions
+// --------------------------------------
+.budget__transactions {
+  .budget__transactions__title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .budget__transactions__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    li {
+      background: lighten($secondary-color, 40%);
+      padding: 0.8rem;
+      border-radius: $radius;
+      box-shadow: $shadow;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+
+      &.income {
+        background-color: #00b341;
+      }
+
+      &.expense {
+        background-color: #c90000;
+      }
+
+      .delete-btn {
+        background: none;
+        border: 2px solid $text-dark;
+        color: $text-dark;
+        border-radius: $radius;
+        font-size: 1.2rem;
+        cursor: pointer;
+        margin-left: 1rem;
+
+        &:hover {
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}
+
+
+//  responsiveness
+// --------------------------------------
+
+@media (max-width: 1024px) {
+  .budget__inputs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .budget__summary {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  header .header__title {
+    font-size: 1.8rem;
+  }
+
+  .budget {
+    padding: 1.5rem;
+  }
+
+  .budget__inputs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .budget__summary {
+    flex-direction: column;
+  }
+
+  .budget__transactions__title {
+    font-size: 1.2rem;
+  }
+
+  .budget__transactions__list li {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .transaction-amount,
+    .delete-btn {
+      margin-top: 0.4rem;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 0;
+  }
+
+  .budget {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .budget__inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .inputs__button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .summary__item .summary__value {
+    font-size: 1.2rem;
+  }
+
+  .budget__transactions__list li {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 400px) {
+  header .header__title {
+    font-size: 1.5rem;
+  }
+
+  .budget {
+    padding: 0.8rem;
+  }
+
+  .budget__transactions__list li {
+    padding: 0.6rem;
+  }
+}

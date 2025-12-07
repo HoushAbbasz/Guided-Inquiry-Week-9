@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header >
+        <h1 class="header__title">Budget Tracker</h1>
+    </header>
+
+    <main class="budget">
+
+        <section class="budget__inputs">
+
+            <div class="inputs__group">
+                <label for="desc" class="inputs__group--label">Description</label>
+                <input type="text" id="desc" class="inputs__group--text" placeholder="e.g. Salary">
+            </div>
+
+            <div class="inputs__group">
+                <label for="type" class="inputs__group--label">Type</label>
+                <select id="type" class="inputs__group--select">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="inputs__group">
+                <label for="amount" class="inputs__group--label">Amount</label>
+                <input type="number" id="amount" class="inputs__group--number" placeholder="0.00">
+            </div>
+
+            <button id="add-btn" class="inputs__button">Add</button>
+        </section>
+
+        <section class="budget__summary">
+
+            <div class="summary__item">
+                <h3 class="summary__title">Total Income</h3>
+                <p id="income-total" class="summary__value">0.00</p>
+            </div>
+
+            <div class="summary__item">
+                <h3 class="summary__title">Total Expenses</h3>
+                <p id="expense-total" class="summary__value">0.00</p>
+            </div>
+
+            <div class="summary__item">
+                <h3 class="summary__title">Total Budget</h3>
+                <p id="budget-total" class="summary__value">0.00</p>
+            </div>
+        </section>
+
+        <section class="budget__transactions">
+
+            <h2 class="budget__transactions__title">Transactions</h2>
+
+            <ul id="transactions-list" class="budget__transactions__list">
+            </ul>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
